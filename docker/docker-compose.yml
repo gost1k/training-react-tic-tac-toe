@@ -1,0 +1,17 @@
+# Главный пульт управления. 
+# Он связывает твой код на диске с кодом в контейнере.
+version: '3.8'
+
+services:
+  app:
+    container_name: Tic-Tac-Toe
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+    ports:
+      - "5173:5173"  # Открываем на компе порт 5173 (Vite)
+    volumes:
+      - ..:/app/  # Связываем корень проекта с /app в контейнере
+      - /app/node_modules/  # "Анонимный том": защищает внутренние модули от перезаписи
+    environment:
+      CHOKIDAR_USEPOLLING: "true"  # Чтобы Hot Reload работал стабильно
